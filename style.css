@@ -1,0 +1,181 @@
+
+/*
+ * COMP 584 - Extra Credit: AccessVoice
+ * Leslie Cruz
+ *
+ * Overall approach: Use CSS variables, Grid, and media queries
+ * to create a responsive interface with adjustable color themes.
+ */
+
+/* Default light theme */
+:root {
+    --background: #F5F3FF;
+    --card: #FFFFFF;
+    --text: #312E45;
+    --accent: #6D28D9;
+    --button-text: #FFFFFF;
+    --border: #DDD6FE;
+}
+
+/* Dark mode */
+body.dark-mode {
+    --background: #0F172A;
+    --card: #1E293B;
+    --text: #F8FAFC;
+    --accent: #A5B4FC;
+    --button-text: #0F172A;
+    --border: #64748B;
+}
+
+/* High contrast mode */
+body.high-contrast {
+    --background: #000000;
+    --card: #000000;
+    --text: #FFFF00;
+    --accent: #FFFF00;
+    --button-text: #000000;
+    --border: #FFFF00;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+/* Header styling */
+header {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin: 0;
+    color: var(--accent);
+}
+
+.eyebrow {
+    font-size: 0.8rem;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+/* Separate content into individual cards */
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    margin-top: 0;
+}
+
+/* Responsive grid for accessibility buttons */
+.controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+/* Button appearance and interaction states */
+button {
+    background: var(--accent);
+    color: var(--button-text);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    padding: 12px 18px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 4px;
+}
+
+button:hover {
+    filter: brightness(0.9);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Visible focus for keyboard navigation */
+button:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 4px;
+}
+
+/* Voice recognition status and transcript */
+#status {
+    font-weight: bold;
+    color: var(--accent);
+}
+
+#transcript {
+    overflow-wrap: anywhere;
+}
+
+/* Display voice commands in two columns */
+.commands {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding-left: 22px;
+}
+
+footer {
+    text-align: center;
+    font-size: 0.9rem;
+    padding: 20px;
+}
+
+/* Adjust the layout for smaller screens */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 2.3rem;
+    }
+
+    .commands {
+        grid-template-columns: 1fr;
+    }
+
+    .controls {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Respect the user's reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    button:active {
+        transform: none;
+    }
+}

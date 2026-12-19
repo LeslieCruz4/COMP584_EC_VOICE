@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AccessVoice | Accessibility Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <header>
+            <p class="eyebrow">TECHNOLOGY FOR EVERYONE</p>
+            <h1>AccessVoice</h1>
+        </header>
+
+        <!-- Voice recognition controls -->
+        <section class="card">
+            <h2>Voice Assistant</h2>
+            <p>Activate the microphone and speak a command.</p>
+
+            <button id="start-btn">🎙️ Start Listening</button>
+            <button id="stop-btn">Stop Listening</button>
+
+            <p id="status" role="status">Ready to listen</p>
+            <p id="transcript" aria-live="polite"></p>
+        </section>
+
+        <!-- Manual controls provide an alternative to voice commands -->
+        <section class="card">
+            <h2>Accessibility Controls</h2>
+
+            <div class="controls">
+                <button id="increase-btn">Increase Text</button>
+                <button id="decrease-btn">Decrease Text</button>
+                <button id="dark-btn">Dark Mode</button>
+                <button id="light-btn">Light Mode</button>
+                <button id="contrast-btn">High Contrast</button>
+                <button id="reset-btn">Reset Settings</button>
+                <button id="down-btn">Scroll Down</button>
+                <button id="up-btn">Scroll Up</button>
+            </div>
+        </section>
+
+        <!-- List of supported voice commands -->
+        <section class="card">
+            <h2>Try Saying...</h2>
+
+            <ul class="commands">
+                <li>"Increase text"</li>
+                <li>"Decrease text"</li>
+                <li>"Dark mode"</li>
+                <li>"Light mode"</li>
+                <li>"High contrast"</li>
+                <li>"Scroll down"</li>
+                <li>"Scroll up"</li>
+                <li>"Reset settings"</li>
+                <li>"Stop listening"</li>
+            </ul>
+        </section>
+
+        <!-- Sample content for demonstrating accessibility features -->
+        <section class="card" id="reading-content">
+            <h2>Accessibility Matters</h2>
+
+            <p>
+                Technology should empower everyone. AccessVoice
+                demonstrates how voice recognition can create
+                alternative ways to interact with websites.
+            </p>
+
+            <p>
+                By combining voice commands with manual controls,
+                this project explores a more inclusive and flexible
+                digital experience.
+            </p>
+
+            <h3>About This Project</h3>
+
+            <p>
+                AccessVoice uses the annyang.js speech recognition
+                library to connect spoken commands with JavaScript
+                functions that modify the webpage.
+            </p>
+        </section>
+
+        <footer>
+            <p>Developed by Leslie Cruz</p>
+            <p>CSUN | COMP 584 | Fall 2026</p>
+        </footer>
+
+    </main>
+
+    <!-- External annyang.js speech recognition library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/annyang/2.6.1/annyang.min.js"></script>
+
+    <!-- AccessVoice application logic -->
+    <script src="script.js"></script>
+
+</body>
+</html>
